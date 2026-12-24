@@ -3,8 +3,8 @@
 ## 0.1 — local execution foundation (implemented)
 Explicit DAG, bounded thread scheduler, timeout, per-task logs, artifact SHA-256, failure propagation and verification.
 
-## 0.2 — artifact and repeatability layer (proposed)
-Content-addressed storage, atomic manifests, dependency/environment capture, repeatability reports and corruption detection. Measure recovery under injected failures and compare output stability across operating systems.
+## 0.2 — artifact and repeatability layer (partial implementation)
+Implemented exact repeatability reports and declared-input snapshots. Proposed: content-addressed storage, atomic manifests, dependency/environment capture and broader corruption detection. Measure recovery under injected failures and compare output stability across operating systems.
 
 ## 0.3 — isolated execution (proposed)
 Container-backed workers, resource limits, explicit environment allowlists and task cancellation. Require threat modeling before accepting any untrusted workload.

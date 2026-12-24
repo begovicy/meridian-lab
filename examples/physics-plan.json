@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "tasks": {
+    "coarse": {
+      "argv": [
+        "@python",
+        "orbitlab.py",
+        "simulate",
+        "--eccentricity",
+        "0.3",
+        "--steps",
+        "256",
+        "--method",
+        "rk4",
+        "--csv",
+        "coarse.csv"
+      ],
+      "inputs": [
+        "orbitlab.py"
+      ],
+      "outputs": [
+        "coarse.csv"
+      ]
+    },
+    "fine": {
+      "argv": [
+        "@python",
+        "orbitlab.py",
+        "simulate",
+        "--eccentricity",
+        "0.3",
+        "--steps",
+        "512",
+        "--method",
+        "rk4",
+        "--csv",
+        "fine.csv"
+      ],
+      "inputs": [
+        "orbitlab.py"
+      ],
+      "outputs": [
+        "fine.csv"
+      ]
+    },
+    "analyze": {
+      "argv": [
+        "@python",
+        "physics_summary.py"
+      ],
+      "deps": [
+        "coarse",
+        "fine"
+      ],
+      "inputs": [
+        "physics_summary.py",
+        "coarse.csv",
+        "fine.csv"
+      ],
+      "outputs": [
+        "comparison.json"
+      ]
+    }
+  }
+}

@@ -41,6 +41,18 @@ python -m meridian verify .meridian/RUN_ID --workspace demo-workspace
 
 Replace RUN_ID with the ID printed by the run command. The example generates seeded synthetic measurements and computes summary statistics. Use a fresh workspace on each run because existing declared outputs are protected.
 
+## Repeatability experiments
+
+Execute the same trusted plan multiple times with declared external inputs copied into fresh workspaces:
+
+```sh
+python -m meridian repeat examples/plan.json --seed examples --repeats 3
+```
+
+Meridian compares task input/output hashes and verifies the recorded artifacts. A mismatch returns exit 1. See [repeatability protocol](docs/repeatability.md) for the measurement design and limits. This measures exact local repeatability, not independent scientific replication.
+
+A cross-project example connects [ORBITLAB](https://github.com/begovicy/orbitlab) to this workflow: [numerical validation pipeline](docs/physics-workflow.md).
+
 ## Plan format
 
 ```json
