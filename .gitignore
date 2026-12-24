@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.meridian/
+*.egg-info/
+build/
+dist/
+demo-workspace/

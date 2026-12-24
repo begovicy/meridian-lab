@@ -1,0 +1,32 @@
+import argparse
+import json
+import sys
+from pathlib import Path
+from .core import run_plan, verify_run
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description="Meridian local experiment orchestration")
+    sub=parser.add_subparsers(dest="cmd",required=True)
+    run=sub.add_parser("run")
+    run.add_argument("plan",type=Path)
+    run.add_argument("--workspace",type=Path,default=Path("."))
+    run.add_argument("--runs",type=Path,default=Path(".meridian"))
+    run.add_argument("--jobs",type=int,default=2)
+    verify=sub.add_parser("verify")
+    verify.add_argument("run_dir",type=Path)
+    verify.add_argument("--workspace",type=Path,default=Path("."))
+    try:
+        args=parser.parse_args(argv)
+        if args.cmd=="run":
+            path,report=run_plan(args.plan,args.workspace,args.runs,args.jobs)
+            print(json.dumps({"run_dir":str(path),"ok":report["ok"],"tasks":{n:t["status"] for n,t in report["tasks"].items()}},indent=2))
+            return 0 if report["ok"] else 1
+        result=verify_run(args.run_dir,args.workspace)
+        print(json.dumps(result,indent=2))
+        return 0 if result["ok"] else 1
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        print(f"meridian: {exc}",file=sys.stderr)
+        return 2
+
+if __name__=="__main__":
+    sys.exit(main())

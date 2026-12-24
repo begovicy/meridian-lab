@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "tasks": {
+    "generate": {
+      "argv": [
+        "@python",
+        "-c",
+        "from pathlib import Path; import random; r=random.Random(42); Path('measurements.txt').write_text('\\n'.join(str(r.gauss(0,1)) for _ in range(1000)))"
+      ],
+      "outputs": [
+        "measurements.txt"
+      ]
+    },
+    "analyze": {
+      "deps": [
+        "generate"
+      ],
+      "argv": [
+        "@python",
+        "-c",
+        "from pathlib import Path; import statistics,json; x=list(map(float,Path('measurements.txt').read_text().splitlines())); Path('summary.json').write_text(json.dumps({'n':len(x),'mean':statistics.mean(x),'stdev':statistics.stdev(x)},indent=2))"
+      ],
+      "inputs": [
+        "measurements.txt"
+      ],
+      "outputs": [
+        "summary.json"
+      ]
+    }
+  }
+}
