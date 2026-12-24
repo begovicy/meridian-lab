@@ -101,3 +101,11 @@ The source code, tests and MIT license are publicly available in this repository
 ### Advanced diagnostics
 
 Preview a validated dependency graph without executing any task: python -m meridian inspect examples/plan.json --workspace . . The report lists topological layers, edges and the maximum sum of declared timeouts along a dependency chain. This is a static structural diagnostic, not a runtime prediction or proof of resource scheduling. Plans remain trusted local commands, not sandboxed workloads.
+
+## Auditable ML training and robustness benchmark
+
+Train a NumPy linear classifier and neural network on the official UCI handwriting training split, evaluate on 1,797 held-out samples, stress both models using identical occlusions and independently recompute the resulting metrics. Two fresh executions produced identical declared artifact fingerprints in the recorded local environment. The neural network achieves 96.27% clean accuracy but loses to the linear baseline under occlusion (67.72% vs 71.56%). This is a real small-model experiment, not a frontier-model benchmark.
+
+![Audited model comparison](docs/optdigits.gif)
+
+[Method and reproduction](docs/optdigits.md) | [Evidence](docs/optdigits-evidence.json) | [MP4](docs/optdigits.mp4)

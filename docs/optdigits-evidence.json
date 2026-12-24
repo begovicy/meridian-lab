@@ -1,0 +1,1032 @@
+{
+  "audit": {
+    "checks": [
+      {
+        "condition": "clean",
+        "model": "linear",
+        "rows": 1797,
+        "verified": true
+      },
+      {
+        "condition": "clean",
+        "model": "mlp",
+        "rows": 1797,
+        "verified": true
+      },
+      {
+        "condition": "occluded",
+        "model": "linear",
+        "rows": 1797,
+        "verified": true
+      },
+      {
+        "condition": "occluded",
+        "model": "mlp",
+        "rows": 1797,
+        "verified": true
+      }
+    ],
+    "schema": 1,
+    "verified": true
+  },
+  "metrics": {
+    "conditions": {
+      "clean": {
+        "linear": {
+          "accuracy": 0.9410127991096272,
+          "confusion": [
+            [
+              176,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              165,
+              2,
+              0,
+              0,
+              1,
+              1,
+              0,
+              4,
+              9
+            ],
+            [
+              0,
+              5,
+              170,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              166,
+              0,
+              3,
+              0,
+              4,
+              5,
+              2
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              176,
+              0,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              179,
+              1,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              2,
+              0,
+              175,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              4,
+              0,
+              165,
+              1,
+              8
+            ],
+            [
+              0,
+              11,
+              0,
+              1,
+              0,
+              3,
+              1,
+              0,
+              151,
+              7
+            ],
+            [
+              0,
+              1,
+              0,
+              2,
+              4,
+              3,
+              0,
+              0,
+              2,
+              168
+            ]
+          ],
+          "ece_10": 0.022093420903436363,
+          "nll": 0.18285766069576076,
+          "per_class_accuracy": [
+            0.9887640449438202,
+            0.9065934065934066,
+            0.96045197740113,
+            0.907103825136612,
+            0.9723756906077348,
+            0.9835164835164835,
+            0.9668508287292817,
+            0.9217877094972067,
+            0.867816091954023,
+            0.9333333333333333
+          ]
+        },
+        "mlp": {
+          "accuracy": 0.9627156371730662,
+          "confusion": [
+            [
+              176,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              181,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              174,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              169,
+              0,
+              3,
+              0,
+              1,
+              4,
+              3
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              176,
+              0,
+              0,
+              1,
+              1,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              180,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              2,
+              0,
+              177,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              9,
+              0,
+              162,
+              1,
+              5
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              157,
+              7
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              178
+            ]
+          ],
+          "ece_10": 0.01967487948834369,
+          "nll": 0.17213871433052827,
+          "per_class_accuracy": [
+            0.9887640449438202,
+            0.9945054945054945,
+            0.9830508474576272,
+            0.9234972677595629,
+            0.9723756906077348,
+            0.989010989010989,
+            0.9779005524861878,
+            0.9050279329608939,
+            0.9022988505747126,
+            0.9888888888888889
+          ]
+        },
+        "paired": {
+          "baseline_only": 7,
+          "both_correct": 1684,
+          "both_wrong": 60,
+          "candidate_only": 46
+        }
+      },
+      "occluded": {
+        "linear": {
+          "accuracy": 0.7156371730662214,
+          "confusion": [
+            [
+              146,
+              0,
+              0,
+              0,
+              0,
+              9,
+              3,
+              0,
+              0,
+              20
+            ],
+            [
+              1,
+              107,
+              21,
+              3,
+              11,
+              8,
+              10,
+              1,
+              8,
+              12
+            ],
+            [
+              0,
+              6,
+              157,
+              3,
+              0,
+              0,
+              0,
+              2,
+              3,
+              6
+            ],
+            [
+              0,
+              0,
+              9,
+              141,
+              0,
+              11,
+              3,
+              5,
+              2,
+              12
+            ],
+            [
+              19,
+              6,
+              1,
+              0,
+              128,
+              3,
+              3,
+              8,
+              3,
+              10
+            ],
+            [
+              0,
+              2,
+              1,
+              23,
+              3,
+              145,
+              0,
+              6,
+              0,
+              2
+            ],
+            [
+              3,
+              4,
+              0,
+              1,
+              3,
+              21,
+              147,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              2,
+              10,
+              19,
+              0,
+              130,
+              1,
+              15
+            ],
+            [
+              2,
+              10,
+              20,
+              11,
+              2,
+              11,
+              4,
+              1,
+              92,
+              21
+            ],
+            [
+              3,
+              2,
+              1,
+              28,
+              7,
+              35,
+              4,
+              4,
+              3,
+              93
+            ]
+          ],
+          "ece_10": 0.18367537788689026,
+          "nll": 1.2335719684146267,
+          "per_class_accuracy": [
+            0.8202247191011236,
+            0.5879120879120879,
+            0.8870056497175142,
+            0.7704918032786885,
+            0.7071823204419889,
+            0.7967032967032966,
+            0.8121546961325967,
+            0.7262569832402235,
+            0.5287356321839081,
+            0.5166666666666667
+          ]
+        },
+        "mlp": {
+          "accuracy": 0.6772398441847524,
+          "confusion": [
+            [
+              144,
+              0,
+              2,
+              0,
+              0,
+              17,
+              3,
+              0,
+              0,
+              12
+            ],
+            [
+              1,
+              92,
+              18,
+              2,
+              12,
+              13,
+              23,
+              1,
+              5,
+              15
+            ],
+            [
+              0,
+              3,
+              154,
+              3,
+              1,
+              0,
+              2,
+              5,
+              2,
+              7
+            ],
+            [
+              0,
+              0,
+              6,
+              137,
+              0,
+              15,
+              5,
+              6,
+              2,
+              12
+            ],
+            [
+              20,
+              3,
+              1,
+              0,
+              122,
+              4,
+              12,
+              7,
+              2,
+              10
+            ],
+            [
+              0,
+              0,
+              0,
+              34,
+              0,
+              141,
+              1,
+              2,
+              1,
+              3
+            ],
+            [
+              5,
+              5,
+              1,
+              2,
+              15,
+              26,
+              123,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              5,
+              24,
+              2,
+              135,
+              0,
+              11
+            ],
+            [
+              2,
+              5,
+              22,
+              14,
+              0,
+              13,
+              11,
+              0,
+              77,
+              30
+            ],
+            [
+              1,
+              1,
+              2,
+              26,
+              6,
+              39,
+              3,
+              5,
+              5,
+              92
+            ]
+          ],
+          "ece_10": 0.25741481219299345,
+          "nll": 2.3915013298096106,
+          "per_class_accuracy": [
+            0.8089887640449438,
+            0.5054945054945055,
+            0.8700564971751412,
+            0.7486338797814208,
+            0.6740331491712708,
+            0.7747252747252747,
+            0.6795580110497238,
+            0.7541899441340782,
+            0.4425287356321839,
+            0.5111111111111111
+          ]
+        },
+        "paired": {
+          "baseline_only": 130,
+          "both_correct": 1156,
+          "both_wrong": 450,
+          "candidate_only": 61
+        }
+      }
+    },
+    "models": {
+      "linear": {
+        "kind": "linear",
+        "numpy": "2.4.6",
+        "temperature": 0.5,
+        "training_count": 3250,
+        "validation_count": 573,
+        "validation_nll": 0.08775710582948883
+      },
+      "mlp": {
+        "kind": "mlp",
+        "numpy": "2.4.6",
+        "temperature": 0.65,
+        "training_count": 3250,
+        "validation_count": 573,
+        "validation_nll": 0.027463801627370478
+      }
+    },
+    "numpy": "2.4.6",
+    "policy": {
+      "dataset": {
+        "test_sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8",
+        "train_sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd"
+      },
+      "epochs": 40,
+      "learning_rate": 0.005,
+      "model_seed": 1729,
+      "occlusion_seed": 8008,
+      "split_seed": 20261225
+    },
+    "schema": 1,
+    "test_count": 1797
+  },
+  "output_fingerprints": {
+    "audit.json": {
+      "bytes": 344,
+      "sha256": "935c134d19b2a391e6727f6d8b3647279c970c5ef9ee0a21eec1bb111e68af82"
+    },
+    "linear.json": {
+      "bytes": 13376,
+      "sha256": "93d2dfac802e8f965224eb65afe896aba1560eb037a6af771ccf049f018ee68b"
+    },
+    "metrics.json": {
+      "bytes": 3114,
+      "sha256": "5f446615cfb9a4fb20afa32596d9d8b609048fb6b9e350f53dd4b5e1cd24e084"
+    },
+    "mlp.json": {
+      "bytes": 98736,
+      "sha256": "c5dfc333123ad3d0bc0eedde4061b6e7e32a06c0cf7e29b23ce51a2b3da36ac9"
+    },
+    "predictions.json": {
+      "bytes": 2031013,
+      "sha256": "5464182dba98ba32545622bce4834d05cf693edb1bc65bfff5ff9954bdf038b9"
+    }
+  },
+  "repeatability": {
+    "comparisons": [
+      {
+        "candidate": 2,
+        "differences": [],
+        "equal": true,
+        "reference": 1
+      }
+    ],
+    "kind": "exact-repeatability",
+    "ok": true,
+    "plan_sha256": "efa26bc4da28903ee397806a4ff3c9d39e9af045bf96f718c995c464f1872140",
+    "repeats": [
+      {
+        "final_verification": {
+          "artifacts": [
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "experiment.py",
+              "task": "linear"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "optdigits.tra",
+              "task": "linear"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "policy.json",
+              "task": "linear"
+            },
+            {
+              "kind": "outputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "linear.json",
+              "task": "linear"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "experiment.py",
+              "task": "mlp"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "optdigits.tra",
+              "task": "mlp"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "policy.json",
+              "task": "mlp"
+            },
+            {
+              "kind": "outputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "mlp.json",
+              "task": "mlp"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "experiment.py",
+              "task": "evaluate"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "linear.json",
+              "task": "evaluate"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "mlp.json",
+              "task": "evaluate"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "optdigits.tes",
+              "task": "evaluate"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "policy.json",
+              "task": "evaluate"
+            },
+            {
+              "kind": "outputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "metrics.json",
+              "task": "evaluate"
+            },
+            {
+              "kind": "outputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "predictions.json",
+              "task": "evaluate"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "audit.py",
+              "task": "audit"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "metrics.json",
+              "task": "audit"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "optdigits.tes",
+              "task": "audit"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "policy.json",
+              "task": "audit"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "predictions.json",
+              "task": "audit"
+            },
+            {
+              "kind": "outputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "audit.json",
+              "task": "audit"
+            }
+          ],
+          "ok": true
+        },
+        "index": 1,
+        "ok": true,
+        "run_dir": "runs/e28ea9b281a44c37aa5bcd185dc9116d",
+        "workspace": "workspace-01"
+      },
+      {
+        "final_verification": {
+          "artifacts": [
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "experiment.py",
+              "task": "linear"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "optdigits.tra",
+              "task": "linear"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "policy.json",
+              "task": "linear"
+            },
+            {
+              "kind": "outputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "linear.json",
+              "task": "linear"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "experiment.py",
+              "task": "mlp"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "optdigits.tra",
+              "task": "mlp"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "policy.json",
+              "task": "mlp"
+            },
+            {
+              "kind": "outputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "mlp.json",
+              "task": "mlp"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "experiment.py",
+              "task": "evaluate"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "linear.json",
+              "task": "evaluate"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "mlp.json",
+              "task": "evaluate"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "optdigits.tes",
+              "task": "evaluate"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "policy.json",
+              "task": "evaluate"
+            },
+            {
+              "kind": "outputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "metrics.json",
+              "task": "evaluate"
+            },
+            {
+              "kind": "outputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "predictions.json",
+              "task": "evaluate"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "audit.py",
+              "task": "audit"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "metrics.json",
+              "task": "audit"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "optdigits.tes",
+              "task": "audit"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "policy.json",
+              "task": "audit"
+            },
+            {
+              "kind": "inputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "predictions.json",
+              "task": "audit"
+            },
+            {
+              "kind": "outputs",
+              "lineage_match": true,
+              "match": true,
+              "path": "audit.json",
+              "task": "audit"
+            }
+          ],
+          "ok": true
+        },
+        "index": 2,
+        "ok": true,
+        "run_dir": "runs/61a4328c895849199ea21e8cccd73b41",
+        "workspace": "workspace-02"
+      }
+    ],
+    "schema": 1,
+    "seed": [
+      {
+        "bytes": 3114,
+        "path": "audit.py",
+        "sha256": "c861cb9bc4ca926a3b8b12cf8eda7b4011e1e3eda9b750deebc6274d89f25f69"
+      },
+      {
+        "bytes": 5721,
+        "path": "experiment.py",
+        "sha256": "709fa89a7d450bc17ba4caa42d2812d8132825f95e6f4081566fa72f8821e473"
+      },
+      {
+        "bytes": 264712,
+        "path": "optdigits.tes",
+        "sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"
+      },
+      {
+        "bytes": 563639,
+        "path": "optdigits.tra",
+        "sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd"
+      },
+      {
+        "bytes": 313,
+        "path": "policy.json",
+        "sha256": "01bbc54f2df4f139790da855484f774852f70e7f9d06fbf75fb9a1e1c17b9f7e"
+      }
+    ],
+    "seed_and_plan_intact": true,
+    "session_id": "d77d5f0b074740a39feb69a5818b41af"
+  },
+  "runtime": {
+    "machine": "AMD64",
+    "numerical_threads": 1,
+    "numpy": "2.4.6",
+    "platform": "Windows",
+    "python": "3.11.9"
+  },
+  "schema": 1,
+  "source": "https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip"
+}

@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "tasks": {
+    "linear": {
+      "argv": [
+        "@python",
+        "experiment.py",
+        "linear"
+      ],
+      "inputs": [
+        "experiment.py",
+        "policy.json",
+        "optdigits.tra"
+      ],
+      "outputs": [
+        "linear.json"
+      ],
+      "timeout": 120
+    },
+    "mlp": {
+      "argv": [
+        "@python",
+        "experiment.py",
+        "mlp"
+      ],
+      "inputs": [
+        "experiment.py",
+        "policy.json",
+        "optdigits.tra"
+      ],
+      "outputs": [
+        "mlp.json"
+      ],
+      "timeout": 120
+    },
+    "evaluate": {
+      "argv": [
+        "@python",
+        "experiment.py",
+        "evaluate"
+      ],
+      "deps": [
+        "linear",
+        "mlp"
+      ],
+      "inputs": [
+        "experiment.py",
+        "policy.json",
+        "optdigits.tes",
+        "linear.json",
+        "mlp.json"
+      ],
+      "outputs": [
+        "predictions.json",
+        "metrics.json"
+      ],
+      "timeout": 60
+    },
+    "audit": {
+      "argv": [
+        "@python",
+        "audit.py"
+      ],
+      "deps": [
+        "evaluate"
+      ],
+      "inputs": [
+        "audit.py",
+        "policy.json",
+        "optdigits.tes",
+        "predictions.json",
+        "metrics.json"
+      ],
+      "outputs": [
+        "audit.json"
+      ],
+      "timeout": 60
+    }
+  }
+}
