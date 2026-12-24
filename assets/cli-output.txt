@@ -1,0 +1,11 @@
+$ python -m meridian run examples/plan.json --workspace workspace
+{
+  "run_dir": "<temporary directory>\\runs\\dbe50e33a7a94d62ba464605865da2fa",
+  "ok": true,
+  "tasks": {
+    "generate": "ok",
+    "analyze": "ok"
+  }
+}
+
+Exit code: 0

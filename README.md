@@ -83,3 +83,9 @@ MIT licensed. Built under the BEGOVIC open-source initiative.
 ## Source and security
 
 The source code, tests and MIT license are publicly available in this repository. No separate executable installer is required for the documented source-based workflow. Review [SECURITY.md](SECURITY.md) for the program's access and security limitations. Run the test suite locally before use; independent security review has not been established.
+
+## Actual command-line output
+
+![Captured output from a real execution of the CLI](assets/cli-preview.png)
+
+This image renders an excerpt of actual output, not a separate graphical interface. [Full captured output](assets/cli-output.txt) · [Reproduction script and example fixtures](https://github.com/begovicy/begovicy/blob/main/tools/capture_cli.py). The capture uses public or fabricated example inputs; temporary directory paths are redacted.
