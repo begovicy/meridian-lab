@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.png" width="100%" alt="meridian-lab research project cover" />
+</p>
+
 <div align="center">
 
 # MERIDIAN
