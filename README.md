@@ -63,3 +63,7 @@ Only run trusted plans and commands. This is not a sandbox, a signed provenance 
 These are planned capabilities, not implemented features. See [ROADMAP](ROADMAP.md) and [CONTRIBUTING](CONTRIBUTING.md).
 
 MIT licensed. Built under the BEGOVIC open-source initiative.
+
+## Source and security
+
+The source code, tests and MIT license are publicly available in this repository. No separate executable installer is required for the documented source-based workflow. Review [SECURITY.md](SECURITY.md) for the program's access and security limitations. Run the test suite locally before use; independent security review has not been established.
