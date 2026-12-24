@@ -65,16 +65,20 @@ def run(args,codes=(0,)):
 
 
 def main():
-    from meridian.core import run_plan,verify_run
+    from meridian.core import run_plan,verify_run,inspect_plan,decode
     with TemporaryDirectory() as td:
         p=Path(td);work=p/'work';work.mkdir()
-        path,r=run_plan(ROOT/'examples/plan.json',work,p/'runs',2)
+        plan=ROOT/'examples/plan.json'
+        preview=inspect_plan(decode(plan.read_bytes()),work)
+        assert not list(work.iterdir())
+        path,r=run_plan(plan,work,p/'runs',2)
         verified=verify_run(path,work)
         assert r['ok'] and verified['ok']
         summary=json.loads((work/'summary.json').read_text(encoding='utf-8'))
         render('Experiment lineage','Execute a trusted two-stage synthetic experiment',[
+         ('Static preview',[('Tasks',preview['tasks']),('Dependency layers',len(preview['layers'])),('Timeout chain (s)',preview['critical_timeout_seconds']),('Chain',' > '.join(preview['critical_timeout_chain']))]),
          ('Task graph executed',[(n,t['status']) for n,t in r['tasks'].items()]),
          ('Computed statistics',[('Generated values',summary['n']),('Mean',f"{summary['mean']:.6f}"),('Standard deviation',f"{summary['stdev']:.6f}")]),
          ('Artifact verification',[('Run status','PASS' if r['ok'] else 'FAIL'),('Verification','PASS' if verified['ok'] else 'FAIL')])],
-         'Actual local execution and verification / seeded fabricated data / not independent replication')
+         'Actual local execution / seeded data / declared timeout weights are not runtime estimates')
 if __name__=='__main__':main()

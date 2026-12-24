@@ -97,3 +97,7 @@ The source code, tests and MIT license are publicly available in this repository
 ## Example output
 
 [Captured CLI output](assets/cli-output.txt) from the documented example. [Reproduction script](https://github.com/begovicy/begovicy/blob/main/tools/capture_cli.py).
+
+### Advanced diagnostics
+
+Preview a validated dependency graph without executing any task: python -m meridian inspect examples/plan.json --workspace . . The report lists topological layers, edges and the maximum sum of declared timeouts along a dependency chain. This is a static structural diagnostic, not a runtime prediction or proof of resource scheduling. Plans remain trusted local commands, not sandboxed workloads.

@@ -2,7 +2,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from .core import run_plan, verify_run
+from .core import run_plan, verify_run, inspect_plan, decode
 from .repeat import repeat_plan
 
 def main(argv=None):
@@ -19,11 +19,17 @@ def main(argv=None):
     repeat.add_argument("--sessions",type=Path,default=Path(".meridian/sessions"))
     repeat.add_argument("--repeats",type=int,default=2)
     repeat.add_argument("--jobs",type=int,default=2)
+    inspect=sub.add_parser("inspect",help="validate and preview dependencies without execution")
+    inspect.add_argument("plan",type=Path)
+    inspect.add_argument("--workspace",type=Path,default=Path("."))
     verify=sub.add_parser("verify")
     verify.add_argument("run_dir",type=Path)
     verify.add_argument("--workspace",type=Path,default=Path("."))
     try:
         args=parser.parse_args(argv)
+        if args.cmd=="inspect":
+            print(json.dumps(inspect_plan(decode(args.plan.read_bytes()),args.workspace),indent=2,allow_nan=False))
+            return 0
         if args.cmd=="run":
             path,report=run_plan(args.plan,args.workspace,args.runs,args.jobs)
             print(json.dumps({"run_dir":str(path),"ok":report["ok"],"tasks":{n:t["status"] for n,t in report["tasks"].items()}},indent=2))

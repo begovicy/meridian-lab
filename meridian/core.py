@@ -131,6 +131,30 @@ def parse_plan(data,root):
                 raise ValueError(f"{name}: input producer must be a dependency")
     return tasks,order
 
+def inspect_plan(data,root):
+    """Inspect validated dependency topology without running commands."""
+    root=Path(root).resolve(strict=True)
+    if not root.is_dir():raise ValueError("workspace must be a directory")
+    tasks,order=parse_plan(data,root)
+    depth={};cost={};chains={}
+    for name in order:
+        task=tasks[name]
+        depth[name]=1+max((depth[d] for d in task.deps),default=-1)
+        if task.deps:
+            best=min(task.deps,key=lambda d:(-cost[d],chains[d]))
+            cost[name]=math.fsum((cost[best],task.timeout))
+            chains[name]=chains[best]+(name,)
+        else:
+            cost[name]=float(task.timeout);chains[name]=(name,)
+    end=min(tasks,key=lambda name:(-cost[name],chains[name]))
+    layers=[sorted(name for name in tasks if depth[name]==i) for i in range(max(depth.values())+1)]
+    return {"tasks":len(tasks),"layers":layers,
+            "edges":[{"from":dep,"to":name} for name in sorted(tasks) for dep in sorted(tasks[name].deps)],
+            "critical_timeout_chain":list(chains[end]),"critical_timeout_seconds":cost[end],
+            "total_timeout_seconds":math.fsum(task.timeout for task in tasks.values()),
+            "interpretation":"declared timeout weights, not measured runtime or scheduling bounds"}
+
+
 def fingerprint(root,paths):
     result={}
     for value in paths:
