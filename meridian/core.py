@@ -14,6 +14,29 @@ import time
 import uuid
 
 NAME = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$")
+DIGEST = re.compile(r"^[0-9a-f]{64}$")
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+def decode(raw):
+    return json.loads(raw, object_pairs_hook=unique_object)
+
+def validate_fingerprints(entries, declared):
+    if not isinstance(entries, dict) or set(entries) != set(declared):
+        raise ValueError("artifact declaration mismatch")
+    for item in entries.values():
+        if (not isinstance(item, dict) or set(item) != {"sha256", "bytes"}
+                or not isinstance(item["sha256"], str) or not DIGEST.fullmatch(item["sha256"])
+                or type(item["bytes"]) is not int or item["bytes"] < 0):
+            raise ValueError("invalid artifact fingerprint")
+    return entries
+
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -48,7 +71,7 @@ class Task:
     timeout: float
 
 def parse_plan(data,root):
-    if not isinstance(data,dict) or data.get("version")!=1 or not isinstance(data.get("tasks"),dict) or not data["tasks"]:
+    if not isinstance(data,dict) or type(data.get("version")) is not int or data.get("version")!=1 or not isinstance(data.get("tasks"),dict) or not data["tasks"]:
         raise ValueError("expected version 1 and nonempty tasks object")
     if len(data["tasks"])>256:
         raise ValueError("maximum 256 tasks")
@@ -135,6 +158,8 @@ def execute_task(task,root,logs):
         if proc.returncode != 0:
             raise ValueError("nonzero exit status")
         report["outputs"]=fingerprint(root,task.outputs)
+        if fingerprint(root,task.inputs) != report["inputs"]:
+            raise ValueError("declared input changed during execution")
         report["status"]="ok"
     except subprocess.TimeoutExpired:
         report["error"]="timeout"
@@ -149,7 +174,7 @@ def run_plan(plan_path,root,run_base,jobs=2):
     if not root.is_dir() or type(jobs)!=int or not 1<=jobs<=16:
         raise ValueError("workspace must be a directory; jobs must be 1–16")
     raw=Path(plan_path).read_bytes()
-    tasks,order=parse_plan(json.loads(raw),root)
+    tasks,order=parse_plan(decode(raw),root)
     base=Path(run_base).resolve()
     # Keep execution metadata separate from declared artifacts.
     for task in tasks.values():
@@ -190,22 +215,59 @@ def run_plan(plan_path,root,run_base,jobs=2):
                 raise RuntimeError("scheduler made no progress")
     report["finished"]=now()
     report["ok"]=all(t["status"]=="ok" for t in report["tasks"].values())
-    (run_dir/"report.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+    # Atomic publication: interrupted writes cannot appear as a finished report.
+    temp = run_dir/"report.json.tmp"
+    with temp.open("x", encoding="utf-8", newline="\n") as stream:
+        json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temp, run_dir/"report.json")
     return run_dir,report
 
-def verify_run(run_dir,root):
-    root=Path(root).resolve(strict=True)
-    run_dir=Path(run_dir)
-    report=json.loads((run_dir/"report.json").read_text(encoding="utf-8"))
-    raw=(run_dir/"plan.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest()!=report["plan_sha256"]:
+def verify_run(run_dir, root):
+    """Check the complete declared artifact graph, not merely reported outputs."""
+    root = Path(root).resolve(strict=True)
+    run_dir = Path(run_dir)
+    report = decode((run_dir/"report.json").read_bytes())
+    raw = (run_dir/"plan.json").read_bytes()
+    if not isinstance(report, dict) or type(report.get("schema")) is not int or report["schema"] != 1:
+        raise ValueError("unsupported report schema")
+    if report.get("plan_sha256") != hashlib.sha256(raw).hexdigest():
         raise ValueError("plan digest mismatch")
-    results=[]
-    for name,task in sorted(report["tasks"].items()):
-        if task["status"]!="ok":
+    tasks, order = parse_plan(decode(raw), root)
+    records = report.get("tasks")
+    if not isinstance(records, dict) or set(records) != set(tasks):
+        raise ValueError("task declaration mismatch")
+    produced = {}
+    results = []
+    for name in order:
+        task, record = tasks[name], records[name]
+        if not isinstance(record, dict) or record.get("name") != name or record.get("status") not in ("ok", "failed", "blocked"):
+            raise ValueError("invalid task record")
+        status = record["status"]
+        dependencies_ok = all(records[d]["status"] == "ok" for d in task.deps)
+        if status == "blocked" and dependencies_ok:
+            raise ValueError("blocked task has no failed dependency")
+        if status != "blocked" and not dependencies_ok:
+            raise ValueError("executed task has failed dependency")
+        if status != "ok":
             continue
-        for value,expected in task["outputs"].items():
-            path=local_path(root,value)
-            match=path.is_file() and sha256(path)==expected
-            results.append({"task":name,"path":value,"match":match})
-    return {"ok":bool(report["ok"]) and all(x["match"] for x in results),"artifacts":results}
+        if type(record.get("exit_code")) is not int or record["exit_code"] != 0:
+            raise ValueError("successful task has invalid exit code")
+        for kind, declared in (("inputs", task.inputs), ("outputs", task.outputs)):
+            entries = validate_fingerprints(record.get(kind), declared)
+            for value, expected in sorted(entries.items()):
+                path = local_path(root, value)
+                match = path.is_file() and sha256(path) == expected
+                lineage = True
+                if kind == "inputs" and path in produced:
+                    lineage = produced[path] == expected
+                if kind == "outputs":
+                    produced[path] = expected
+                results.append({"task": name, "kind": kind, "path": value,
+                                "match": match and lineage, "lineage_match": lineage})
+    success = all(r["status"] == "ok" for r in records.values())
+    if type(report.get("ok")) is not bool or report["ok"] != success:
+        raise ValueError("report status inconsistent with task outcomes")
+    return {"ok": success and all(x["match"] for x in results), "artifacts": results}

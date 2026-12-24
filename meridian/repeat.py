@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import uuid
 
-from .core import local_path, parse_plan, run_plan, sha256, verify_run
+from .core import decode, local_path, parse_plan, run_plan, sha256, verify_run
 
 
 def copy_file(source, destination):
@@ -48,7 +48,7 @@ def repeat_plan(plan_path, seed_root, session_base, repeats=2, jobs=2):
     snapshot.mkdir()
     layout = session / "layout"
     layout.mkdir()
-    tasks, _ = parse_plan(json.loads(raw), layout)
+    tasks, _ = parse_plan(decode(raw), layout)
     produced = {local_path(layout, p) for t in tasks.values() for p in t.outputs}
     copied = {}
     for task in tasks.values():

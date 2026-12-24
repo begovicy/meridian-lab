@@ -53,13 +53,17 @@ Meridian compares task input/output hashes and verifies the recorded artifacts. 
 
 A cross-project example connects [ORBITLAB](https://github.com/begovicy/orbitlab) to this workflow: [numerical validation pipeline](docs/physics-workflow.md).
 
+## Verification contract
+
+See [run record verification](docs/verification.md) for the exact integrity checks, failure semantics and limitations introduced in 0.3.0.
+
 ## Plan format
 
 ```json
 {"version":1,"tasks":{"simulate":{"argv":["@python","simulate.py"],"inputs":["simulate.py"],"outputs":["result.json"],"timeout":60},"analyze":{"argv":["@python","analyze.py"],"deps":["simulate"],"inputs":["analyze.py","result.json"],"outputs":["report.json"]}}}
 ```
 
-Commands execute without a shell; @python resolves to the active Python interpreter. Dependencies are explicit, cycles and conflicting producers are rejected, independent tasks can run concurrently, and descendants of failures are blocked. Each run records its plan, standard output, standard error, task status, timing and file digests. Verify checks recorded output files against their current contents. Exit codes: 0 success, 1 failed run or verification, 2 invalid input.
+Commands execute without a shell; @python resolves to the active Python interpreter. Dependencies are explicit, cycles and conflicting producers are rejected, independent tasks can run concurrently, and descendants of failures are blocked. Each run records its plan, standard output, standard error, task status, timing and file digests. Verify checks the complete declared input/output graph against the current workspace, including producer-consumer consistency. Exit codes: 0 success, 1 failed run or verification, 2 invalid input.
 
 ## Scope and security
 
